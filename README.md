@@ -35,18 +35,18 @@
 ## 安装
 
 ```bash
-# 从 npm 装（推荐）
-dsh plugin --profile <profile> add dsh-session-handoff
-
-# 或者从 GitHub 装
+# 从 GitHub 装（推荐，拿到的始终是最新提交）
 dsh plugin --profile <profile> add -w github:yqyq-ai/dsh-handoff
 
 # 或者从本地目录装
 dsh plugin --profile <profile> add <本仓库根目录>
 ```
 
-> **包名与仓库名不同**：npm 上的包名是 `dsh-session-handoff`（`dsh-handoff` 已被他人占用），
-> GitHub 仓库名仍是 `dsh-handoff`。插件在 DSH 里显示的名字也是 `dsh-session-handoff`。
+> **暂未发布到 npm**。包名已定为 `dsh-session-handoff`（`dsh-handoff` 已被他人占用），
+> 元数据也已备齐，但还没 `npm publish`。等发布后可以直接：
+> `dsh plugin --profile <profile> add dsh-session-handoff`
+>
+> 注意 **包名与仓库名不同**：GitHub 仓库名是 `dsh-handoff`，插件在 DSH 里显示的名字是 `dsh-session-handoff`。
 
 装完**重启 DSH**。
 
