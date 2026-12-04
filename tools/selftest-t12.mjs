@@ -131,7 +131,7 @@ console.log('=== 3. Client buildHandoverPack + runHandover 全链 ===');
     },
   };
   // localStorage stub（挂在 window 上）+ 预置「关 AI」模式（走 passthrough 兜底链路）
-  const storeMap = new Map([['dsh-handoff:model-mode', 'off']]);
+  const storeMap = new Map([['dsh-session-handoff:model-mode', 'off']]);
   const storageStub = { getItem: (k) => (storeMap.has(k) ? storeMap.get(k) : null), setItem: (k, v) => storeMap.set(k, String(v)), removeItem: (k) => storeMap.delete(k) };
   globalThis.localStorage = storageStub;
   globalThis.window.localStorage = storageStub;

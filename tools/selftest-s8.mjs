@@ -1,5 +1,5 @@
 /**
- * dsh-handoff S8 自测 —— 进度状态机 / 菜单 id 改名 / 设置键（隔离模拟）。
+ * dsh-session-handoff S8 自测 —— 进度状态机 / 菜单 id 改名 / 设置键（隔离模拟）。
  * node tools/selftest-s8.mjs
  */
 import { readFileSync } from 'node:fs';
@@ -29,7 +29,7 @@ let pass = 0, fail = 0;
 const check = (name, cond) => { if (cond) { pass++; console.log('PASS', name); } else { fail++; console.log('FAIL', name); } };
 
 // ---- 1. 必修项：MENU_ID 改名 ----
-check('菜单 id：dsh-handoff.handover', src.includes("const MENU_ID = 'dsh-handoff.handover';"));
+check('菜单 id：dsh-session-handoff.handover', src.includes("const MENU_ID = 'dsh-session-handoff.handover';"));
 check('菜单 id：不再注册旧 id', !src.includes("id: 'dsh-session-handover.handover'") && !/MENU_ID = 'dsh-session-handover/.test(src));
 
 // ---- 2. 进度状态机 ----
@@ -70,12 +70,12 @@ check('菜单 id：不再注册旧 id', !src.includes("id: 'dsh-session-handover
   check('模型：读回 provider 已去空白', S.resolveModelSettings().mode === 'provider' && S.resolveModelSettings().provider === 'glm-x');
   check('模型：切回 session 清 provider', S.writeModelSettings({ mode: 'session' }) === true && S.resolveModelSettings().provider === '');
   // v0.3.4：打码开关已删（它从来没接进管线）。这里验证它确实不再被写进存储。
-  check('打码已移除：writeModelSettings({mask}) 不再写 mask 键', S.writeModelSettings({ mask: true }) === true && ![...memStore.keys()].includes('dsh-handoff:mask-enabled'), [...memStore.keys()].join(','));
-  check('键名：全部 dsh-handoff: 前缀', [...memStore.keys()].every((k) => k.startsWith('dsh-handoff:') || k === ''));
+  check('打码已移除：writeModelSettings({mask}) 不再写 mask 键', S.writeModelSettings({ mask: true }) === true && ![...memStore.keys()].includes('dsh-session-handoff:mask-enabled'), [...memStore.keys()].join(','));
+  check('键名：全部 dsh-session-handoff: 前缀', [...memStore.keys()].every((k) => k.startsWith('dsh-session-handoff:') || k === ''));
 }
 
 // ---- 4. 组件注册（源码级断言：进度条在 dock、order 1、不往正文流插行）----
-check('进度条：注册在 DOCK_SLOT', src.includes("id: 'dsh-handoff-progress', order: 1, locale: NS") && src.includes('HandoffProgress,'));
+check('进度条：注册在 DOCK_SLOT', src.includes("id: 'dsh-session-handoff-progress', order: 1, locale: NS") && src.includes('HandoffProgress,'));
 check('正文流：无任何向 chat 流插行的尝试', !/chat\.append|flow\.insert|conversation\.chat\.dock/.test(src));
 
 // ---- 5. 设置页含第三方黄字提示；打码相关文案应已不存在 ----

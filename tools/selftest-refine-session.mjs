@@ -568,7 +568,7 @@ console.log('=== 10. 边界 ===')
 {
   check('buildHandoverPack 仍然导出且可调用', typeof api.buildHandoverPack === 'function')
   check('refineViaTempSession 已导出', typeof api.refineViaTempSession === 'function')
-  check('没有引入外部 require', src.indexOf("require('dsh-handoff") === -1)
+  check('没有引入外部 require', src.indexOf("require('dsh-session-handoff") === -1)
   // 反引号检查（本项目硬规矩：CSS 里绝不能出现反引号）。
   //
   // ⚠ 2026-12-04 更正：本插件的 CSS 是**单引号字符串数组** + join('\n')

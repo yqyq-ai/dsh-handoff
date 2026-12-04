@@ -43,7 +43,7 @@ function fakeEvents() {
     { type: 'user/message', seq: 3, time: 1700000000003, data: { source: { kind: 'user' }, content: [{ type: 'text', text: '必须保留原文。继续完成 T13。' }] } },
     { type: 'goal/change', seq: 4, time: 1700000000004, data: { operation: 'create', goal: { id: 'g1', objective: '把会话读取改成 Client 可达路径' } } },
     { type: 'todo/write', seq: 5, time: 1700000000005, data: { todos: [{ content: '验证 remote.session.events', status: 'completed' }, { content: '补自测', status: 'pending' }] } },
-    { type: 'deliverables/presented', seq: 6, time: 1700000000006, data: { files: [{ path: 'dsh-handoff/lib/client.js', description: 'Client 半' }] } },
+    { type: 'deliverables/presented', seq: 6, time: 1700000000006, data: { files: [{ path: 'dsh-session-handoff/lib/client.js', description: 'Client 半' }] } },
     { type: 'tool/result', seq: 7, time: 1700000000007, data: { message: { content: [{ type: 'text', text: 'EACCES' }], isError: true, toolCallId: 'c1' } } },
     { type: 'assistant/message', seq: 8, time: 1700000000008, data: { message: { content: [{ type: 'text', text: '已切到 remote.session.events。' }] } } },
     { type: 'turn/end', seq: 9, time: 1700000000009, data: { reason: { kind: 'stop' } } },

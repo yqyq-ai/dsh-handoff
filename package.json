@@ -1,11 +1,28 @@
 {
-  "name": "dsh-handoff",
+  "name": "dsh-session-handoff",
   "version": "0.3.6",
-  "private": true,
   "type": "module",
   "license": "MIT",
   "description": "会话交接：读取旧会话记录、精炼成「交接包」，填进一个原生新对话的输入框，由使用者按回车发出。",
   "main": "./lib/index.js",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/yqyq-ai/dsh-handoff.git"
+  },
+  "bugs": {
+    "url": "https://github.com/yqyq-ai/dsh-handoff/issues"
+  },
+  "homepage": "https://github.com/yqyq-ai/dsh-handoff#readme",
+  "author": "yqyq-ai",
+  "files": [
+    "lib/",
+    "src/",
+    "cordis.patch.yml",
+    "README.md",
+    "LICENSE",
+    "!lib/*.bak-*",
+    "!src/*.bak-*"
+  ],
   "exports": {
     ".": "./lib/index.js",
     "./client": "./lib/client.js",

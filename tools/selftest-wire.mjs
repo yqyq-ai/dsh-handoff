@@ -110,7 +110,7 @@ function makeHost(cfg) {
 async function run(cfg, opts) {
   cfg = cfg || {}; opts = opts || {}
   store.clear()
-  if (opts.mode) store.set('dsh-handoff:model-mode', opts.mode)
+  if (opts.mode) store.set('dsh-session-handoff:model-mode', opts.mode)
   if (opts.abort) { const ac = new AbortController(); cfg.abort = () => ac.abort(); opts.signal = ac.signal }
   const host = makeHost(cfg)
   const details = []

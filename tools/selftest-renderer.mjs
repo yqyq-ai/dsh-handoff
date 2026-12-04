@@ -97,7 +97,7 @@ function makeNorm(overrides) {
         callId: 'c1',
         name: 'write',
         arguments: '{"file_path":"renderer.js"}',
-        parsedArgs: { file_path: 'C:\\work\\demo\\dsh-handoff\\src\\renderer.js' },
+        parsedArgs: { file_path: 'C:\\work\\demo\\dsh-session-handoff\\src\\renderer.js' },
       },
       {
         seq: 8,
@@ -105,7 +105,7 @@ function makeNorm(overrides) {
         callId: 'c2',
         name: 'write',
         arguments: '{"file_path":"selftest-renderer.mjs"}',
-        parsedArgs: { file_path: 'C:\\work\\demo\\dsh-handoff\\tools\\selftest-renderer.mjs' },
+        parsedArgs: { file_path: 'C:\\work\\demo\\dsh-session-handoff\\tools\\selftest-renderer.mjs' },
       },
     ],
     toolResults: [{ seq: 9, callId: 'c1', isError: false, text: 'WROTE', chars: 5 }],
@@ -123,7 +123,7 @@ function makeNorm(overrides) {
       },
     ],
     deliverables: [
-      { seq: 12, turn: 3, files: [{ path: 'C:\\work\\demo\\dsh-handoff\\src\\renderer.js', description: '渲染器实现' }] },
+      { seq: 12, turn: 3, files: [{ path: 'C:\\work\\demo\\dsh-session-handoff\\src\\renderer.js', description: '渲染器实现' }] },
     ],
     compactions: [{ seq: 13, kind: 'summary', summaryChars: 10, summary: '压缩摘要', error: null }],
     replaces: [],
@@ -369,7 +369,7 @@ check('STATE OF PLAY 有工作目录（反引号包住）、时间、轮次、�
 check('涉及文件按次数排序、路径带反引号、带次数', () => {
   const sop = sectionBody(BASE, H2_HEADINGS.stateOfPlay)
   assertTrue(sop.includes('- 涉及文件（按出现次数排序，最多 80 个）：'), '段头')
-  assertTrue(sop.includes('  - ' + BT + 'C:\\work\\demo\\dsh-handoff\\src\\renderer.js' + BT + '（1 次）'), '文件行')
+  assertTrue(sop.includes('  - ' + BT + 'C:\\work\\demo\\dsh-session-handoff\\src\\renderer.js' + BT + '（1 次）'), '文件行')
   assertTrue(sop.includes('selftest-renderer.mjs' + BT + '（1 次）'), '第二个文件行')
 })
 check('options.maxFiles 生效（段头与列表一致）', () => {
@@ -397,7 +397,7 @@ check('上下文压缩情况与已产出文件', () => {
   const sop = sectionBody(BASE, H2_HEADINGS.stateOfPlay)
   assertTrue(sop.includes('- 上下文压缩：发生过 2 次整段替换 / 1 次摘要 / 0 次失败'), '压缩行')
   assertTrue(sop.includes('- 已产出的文件（deliverables）：'), '产出段头')
-  assertTrue(sop.includes('  - ' + BT + 'C:\\work\\demo\\dsh-handoff\\src\\renderer.js' + BT + ' — 渲染器实现'), '产出文件行')
+  assertTrue(sop.includes('  - ' + BT + 'C:\\work\\demo\\dsh-session-handoff\\src\\renderer.js' + BT + ' — 渲染器实现'), '产出文件行')
 })
 check('LEARNINGS 三组齐全', () => {
   const lea = sectionBody(BASE, H2_HEADINGS.learnings)

@@ -98,7 +98,7 @@ function assertWarning(report, code, label) {
 // 平铺原文列表：最简单的一档数据源，配合「真实会话」一节正好覆盖两头。
 // ---------------------------------------------------------------------------
 const EVENTS = [
-  { seq: 1, turn: 1, kind: 'user', text: '帮我把 dsh-handoff 插件做出来。不许删除任何文件，只归档到 D:\\archive。' },
+  { seq: 1, turn: 1, kind: 'user', text: '帮我把 dsh-session-handoff 插件做出来。不许删除任何文件，只归档到 D:\\archive。' },
   { seq: 2, turn: 1, kind: 'user', text: '另外，README 必须带 BOM 吗？不，README 用 UTF-8 无 BOM。' },
   { seq: 3, turn: 2, kind: 'assistant', text: '我建议先做校验器，因为规则层比 AI 层更容易验证。' },
   { seq: 4, turn: 2, kind: 'reasoning', text: '如果先做渲染器，后面改数据结构还得重写一遍。' },

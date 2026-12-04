@@ -1,5 +1,5 @@
 /**
- * dsh-handoff 全量回归 + 边界样本验证（T9）
+ * dsh-session-handoff 全量回归 + 边界样本验证（T9）
  *
  * 用法：
  *   node tools/regress-all.mjs                 # 全量扫描全部会话 + 7 类边界样本深度断言
@@ -47,8 +47,8 @@ const ONLY = args.get('only') || 'all'
  * 实测：归档后重跑回归，它们又原地重新生成。所以默认位置必须挪走。
  * 需要指定位置时用 --out=<路径>。
  */
-const OUT_JSON = args.get('out') || join(tmpdir(), 'dsh-handoff-regress-report.json')
-const CACHE = args.get('cache') || join(dirname(OUT_JSON), '.dsh-handoff-regress-cache.json')
+const OUT_JSON = args.get('out') || join(tmpdir(), 'dsh-session-handoff-regress-report.json')
+const CACHE = args.get('cache') || join(dirname(OUT_JSON), '.dsh-session-handoff-regress-cache.json')
 
 // ---------------------------------------------------------------------------
 // 结果表

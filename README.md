@@ -1,4 +1,4 @@
-# dsh-handoff · 会话交接
+# dsh-session-handoff · 会话交接
 
 把旧会话的上下文交接给一个**全新的原生会话**，接着往下干。
 
@@ -35,12 +35,18 @@
 ## 安装
 
 ```bash
-# 从本地目录装
-dsh plugin --profile <profile> add <本仓库根目录>
+# 从 npm 装（推荐）
+dsh plugin --profile <profile> add dsh-session-handoff
 
 # 或者从 GitHub 装
 dsh plugin --profile <profile> add -w github:yqyq-ai/dsh-handoff
+
+# 或者从本地目录装
+dsh plugin --profile <profile> add <本仓库根目录>
 ```
+
+> **包名与仓库名不同**：npm 上的包名是 `dsh-session-handoff`（`dsh-handoff` 已被他人占用），
+> GitHub 仓库名仍是 `dsh-handoff`。插件在 DSH 里显示的名字也是 `dsh-session-handoff`。
 
 装完**重启 DSH**。
 
@@ -157,7 +163,7 @@ dsh plugin --profile <profile> add -w github:yqyq-ai/dsh-guard-indicator
 ## 卸载
 
 ```bash
-dsh plugin --profile <profile> remove dsh-handoff
+dsh plugin --profile <profile> remove dsh-session-handoff
 ```
 
 然后重启 DSH。
@@ -165,10 +171,10 @@ dsh plugin --profile <profile> remove dsh-handoff
 如果你想连数据一起清掉，删掉 localStorage 里这几个键：
 
 ```
-dsh-handoff:model-mode
-dsh-handoff:model-provider
-dsh-handoff:model-id
-dsh-handoff:refine-workspace
+dsh-session-handoff:model-mode
+dsh-session-handoff:model-provider
+dsh-session-handoff:model-id
+dsh-session-handoff:refine-workspace
 ```
 
 ---

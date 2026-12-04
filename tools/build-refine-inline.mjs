@@ -6,7 +6,7 @@
  * 为什么需要这个脚本（而不是手抄）：
  *   t1 实测（docs/运行时能力实测.md 第 10 节，结论 C1）证明 lib/client.js 的
  *   factory(require) 只认 11 个平台种子词 + 已注册 factory 的包 id，
- *   require('dsh-handoff/refine-prompt') 与动态 import() 全部失败。
+ *   require('dsh-session-handoff/refine-prompt') 与动态 import() 全部失败。
  *   ⇒ 运行时必须用内联副本；但内联副本**不能手抄**，否则真源一改就漂移。
  *
  * 做法：读 src/refine-prompt.js，砍掉末尾「八、导出」整段（含 export 块与其说明注释），
@@ -41,7 +41,7 @@ const HEADER = [
   ' *',
   ' * 为什么要它：docs/运行时能力实测.md 第 10 节结论 C1【实测】—— lib/client.js 的',
   ' *   factory(require) 只认 11 个平台种子词 + 已注册 factory 的包 id；',
-  ' *   require("dsh-handoff/refine-prompt") 与浏览器动态 import() 一律失败。',
+  ' *   require("dsh-session-handoff/refine-prompt") 与浏览器动态 import() 一律失败。',
   ' *   ⇒ 运行时只能用这份内联副本；src/refine-prompt.js 只作源码真源与单测对象。',
   ' *',
   ' * 【改逻辑的正确流程】',
@@ -52,7 +52,7 @@ const HEADER = [
   ' *   4. 把本文件内容原样粘进 lib/client.js。**永远不要直接改本文件。**',
   ' *',
   ' * 【粘进 lib/client.js 的哪个位置】',
-  ' *   window.__ModuleLoader__.load({ id: "dsh-handoff", factory: (require) => { ... } })',
+  ' *   window.__ModuleLoader__.load({ id: "dsh-session-handoff", factory: (require) => { ... } })',
   ' *   的 factory 闭包**内部**，建议放在 buildHandoverPack 定义之前的常量区附近',
   ' *   （即 lib/client.js 现有 "四阶段进度" 注释块之前），与其它 const/function 同层。',
   ' *   原因：本块全是 function 声明与 const，同层即可被 buildHandoverPack 及其调用方直接引用，',

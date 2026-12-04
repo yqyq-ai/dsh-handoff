@@ -1,7 +1,7 @@
-# dsh-handoff bundle patch layer.
+# dsh-session-handoff bundle patch layer.
 #
 # 本文件做两件事：
-#   1. 插入插件本身（dsh-handoff）；
+#   1. 插入插件本身（dsh-session-handoff）；
 #   2. 插入 AI 精修用的 agent preset（handoff-refine）——它必须随插件一起分发，
 #      否则别人装完点「交接对话」时，Host 会返回 agent-preset/not-found，
 #      插件判定为 REFINE_PRESET_MISSING 硬失败，整个交接操作做不成。
@@ -10,8 +10,8 @@
 # 这样装到任何 profile 都能解析，不依赖 profile 下是否有 plugins/ 目录。
 
 - insert:
-    - id: dsh-handoff
-      name: 'dsh-handoff'
+    - id: dsh-session-handoff
+      name: 'dsh-session-handoff'
 
     # ── AI 精修临时会话的专用极简 preset ──
     # 为什么不复用默认 preset：精炼只需要「读素材 → 输出 JSON」，
@@ -46,7 +46,7 @@
           # 本行调官方 ctx.tools.restrict({ allow: [] })：allow 为空集 ⇒ 所有全局工具一律不可见。
           # 官方同类先例：dsh-subagent 里对子 agent 也这么调。
           - id: tool-restrict-none
-            name: 'dsh-handoff/tool-restrict-none'
+            name: 'dsh-session-handoff/tool-restrict-none'
 
           # 不挂 agent-instructions ⇒ 不注入 AGENTS.md
           # 不挂 tool-fs / tool-bash / tool-pwsh / tool-fs-search / tool-web / tool-skill

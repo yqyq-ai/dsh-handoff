@@ -1,5 +1,5 @@
 /**
- * dsh-handoff 自测 —— 隔离模拟 binding.session，逐分支验证状态机。
+ * dsh-session-handoff 自测 —— 隔离模拟 binding.session，逐分支验证状态机。
  * 用 node tools/selftest-handoff.mjs 运行；不碰真实会话/窗口/localStorage。
  */
 import { readFileSync } from 'node:fs';
@@ -16,7 +16,7 @@ const reactShim = {
 };
 const captured = {};
 globalThis.window = { __ModuleLoader__: { load: (def) => { captured[def.id] = def; } }, setTimeout };
-const api = captured['dsh-handoff'] === undefined ? undefined : api; // placeholder
+const api = captured['dsh-session-handoff'] === undefined ? undefined : api; // placeholder
 let factoryApi;
 {
   const loader = { load: (def) => { factoryApi = def.factory((name) => name === 'react' ? reactShim : {}); } };
