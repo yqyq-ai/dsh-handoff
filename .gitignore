@@ -1,0 +1,26 @@
+# ---- 开发过程产物（不随仓库分发）----
+备份/
+留档-平时不用管/
+%SystemDrive%/
+Python/
+
+# ---- 局部备份与构建快照 ----
+*.bak-*
+*.pre-strip-*
+*.pre-clean-*
+*.t6-current
+
+# ---- 一次性调试脚本与回归数据（含真实会话路径/对话原文）----
+tools/_*
+tools/.regress-scan-cache.json
+tools/regress-report.json
+
+# ---- 运行时扒下来的宿主源码（第三方版权，不进仓库）----
+docs/_sidebar-src.js
+
+# ---- 依赖与临时 ----
+node_modules/
+pnpm-lock.yaml
+*.log
+.DS_Store
+Thumbs.db

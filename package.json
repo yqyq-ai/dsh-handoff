@@ -1,0 +1,61 @@
+{
+  "name": "dsh-handoff",
+  "version": "0.3.6",
+  "private": true,
+  "type": "module",
+  "license": "MIT",
+  "description": "会话交接：读取旧会话记录、精炼成「交接包」，填进一个原生新对话的输入框，由使用者按回车发出。",
+  "main": "./lib/index.js",
+  "exports": {
+    ".": "./lib/index.js",
+    "./client": "./lib/client.js",
+    "./tool-restrict-none": "./lib/tool-restrict-none.js",
+    "./package.json": "./package.json"
+  },
+  "meta": {
+    "title": "会话交接",
+    "description": "把旧会话的交接包填进原生新对话；AI 精修在临时会话里跑，失败不发半成品、可重试、可取消。"
+  },
+  "peerDependencies": {
+    "@deepseek-ai/dsh-llm": "*",
+    "@deepseek-ai/dsh-typert-protocol": "*"
+  },
+  "peerDependenciesMeta": {
+    "@deepseek-ai/dsh-llm": {
+      "optional": false
+    },
+    "@deepseek-ai/dsh-typert-protocol": {
+      "optional": false
+    }
+  },
+  "dsh": {
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    },
+    "client": {
+      "platform": "web",
+      "immediately": true,
+      "inject": [
+        "@deepseek-ai/dsh-client-ui-chat",
+        "@deepseek-ai/dsh-client-ui-conversation",
+        "@deepseek-ai/dsh-client-ui-workspace",
+        "@deepseek-ai/dsh-api-gateway",
+        "@deepseek-ai/dsh-api-remotes"
+      ],
+      "external": []
+    }
+  },
+  "keywords": [
+    "dsh",
+    "dsh-plugin",
+    "deepseek-harness",
+    "plugin",
+    "handoff",
+    "session-handover",
+    "conversation",
+    "ai"
+  ],
+  "engines": {
+    "node": ">=22"
+  }
+}

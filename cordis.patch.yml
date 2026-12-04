@@ -1,0 +1,54 @@
+# dsh-handoff bundle patch layer.
+#
+# 本文件做两件事：
+#   1. 插入插件本身（dsh-handoff）；
+#   2. 插入 AI 精修用的 agent preset（handoff-refine）——它必须随插件一起分发，
+#      否则别人装完点「交接对话」时，Host 会返回 agent-preset/not-found，
+#      插件判定为 REFINE_PRESET_MISSING 硬失败，整个交接操作做不成。
+#
+# preset 里的 tool-restrict-none 用**包内子路径**引用（见 package.json 的 exports），
+# 这样装到任何 profile 都能解析，不依赖 profile 下是否有 plugins/ 目录。
+
+- insert:
+    - id: dsh-handoff
+      name: 'dsh-handoff'
+
+    # ── AI 精修临时会话的专用极简 preset ──
+    # 为什么不复用默认 preset：精炼只需要「读素材 → 输出 JSON」，
+    # 挂任何工具都只会增加它乱用工具的机会。
+    - id: preset-handoff-refine
+      name: '@deepseek-ai/dsh-agent-preset'
+      config:
+        id: handoff-refine          # 会话保存的 preset 标识符；必填、全局唯一
+        name: 交接精炼               # roster 展示名
+        description: 交接会话的 AI 精炼专用临时预设。只挂 persona，不挂任何工具插件与 agent-instructions。
+        order: 7
+        plugins:
+          # 只挂 persona：给它一个「只做精炼」的身份
+          - id: persona
+            name: '@deepseek-ai/dsh-persona'
+            config:
+              prefix: >-
+                你是上下文精炼器。全程中文。只做一件事：从给定素材中挑选原文句子并补充叙述字段。
+                绝不改写、绝不缩写、绝不复述原文。statement 字段必须逐字复制素材中的原句，一个字都不许改。
+                你不读写文件、不执行命令、不联网。只输出 JSON。
+              suffix: ""
+              complete: true              # prefix 即唯一 system prompt
+              includeRuntimeContext: false # 抑制运行时上下文
+
+          # 关掉全部全局工具。
+          #
+          # 为什么必须显式关：DSH 的 dsh-tools 的 view(scope) 会**无条件继承** host global 层的工具，
+          # 「preset 不挂 tool-* 就等于没工具」并不成立 —— 实测精炼会话仍能看到 78 个工具
+          # （含能操作鼠标键盘、能执行 JS 的）。complete:true 只压 systemPrompt 的分段，
+          # 不删 assembly.tools。
+          #
+          # 本行调官方 ctx.tools.restrict({ allow: [] })：allow 为空集 ⇒ 所有全局工具一律不可见。
+          # 官方同类先例：dsh-subagent 里对子 agent 也这么调。
+          - id: tool-restrict-none
+            name: 'dsh-handoff/tool-restrict-none'
+
+          # 不挂 agent-instructions ⇒ 不注入 AGENTS.md
+          # 不挂 tool-fs / tool-bash / tool-pwsh / tool-fs-search / tool-web / tool-skill
+          #   ⇒ 无任何读写、执行、联网能力
+          # 不挂 compaction / subagent / plan-mode ⇒ 不引入额外段落与工具
